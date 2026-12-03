@@ -2,15 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Running the simulation script
+## Running the simulation scripts
 
 ```powershell
-python first_model_python.py
+python main.py                # interactive Flask dashboard (default entry point)
+python first_model_python.py  # standalone first example
+python plot_only.py           # re-plot from existing CSVs
 ```
 
 Stop with `Ctrl+C` — the `finally` block calls `hil.stop_simulation()` cleanly.
 
-Dependencies: `pip install pandas` (required internally by `typhoon.api.hil`).
+Dependencies: `pip install pandas numpy matplotlib flask` (`pandas` is also required internally by `typhoon.api.hil`).
 
 ## Architecture
 
@@ -33,8 +35,6 @@ finally:
 
 **Model files:** `hil.load_model()` requires the compiled `.cpd` binary (in `*Target files\`), not the `.tse` schematic source. The active model is:
 `C:\workspace\Typhoon_USE\Real_time_sim_VHIL\dq_current_ctrl_v3_vhil Target files\dq_current_ctrl_v3_vhil.cpd`
-
-A second compiled model (`3ph_rectifier.cpd`) is local to this folder.
 
 **VHIL vs hardware:** `vhil_device=True` runs TyphoonSim (pure software, no physical HIL device). Without this flag the API looks for real hardware and fails.
 

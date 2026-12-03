@@ -80,7 +80,7 @@ Los nombres de los modelos se componen de piezas que se repiten en todo el repos
 | `_sim` | Modelo para simulación (offline o en tiempo real dentro del propio modelo) |
 | `_vhil` | Variante preparada para Virtual HIL |
 | `_rt` | Variante para tiempo real |
-| `_sec` | Variante con control por secuencias positiva/negativa |
+| `_sec` | Variante con separador de secuencias positiva/negativa |
 | `_v1`, `_v2`, `_v3` | Versión. En el material del curso, `v2` = offline/CHIL y `v3` = tiempo real |
 | `_SCADA` | Panel SCADA asociado al modelo del mismo nombre |
 | `placa_roja` / `placa_verde` | Variantes para las dos placas DSP del laboratorio (roja / verde) |
@@ -168,7 +168,7 @@ Modelos offline (solo software, compilados a `TyphoonSim.exe`). Es la carpeta de
 | `dq_statcom_react_harm_ctrl_v1_sim.tse` | STATCOM con control de reactiva y de armónicos. |
 | `dq_pi_vsg_ctrl_v1.tse`, `dq_pivsg_ctrl_v2_sim.tse` | PI-VSG. |
 | `dq_unb_pi_vsg_ctrl_v1.tse` | PI-VSG para red desequilibrada. |
-| `E_PI_VSG_v3.tse`, `E_IP_VSG.tse` | Variantes E-VSG con estructura PI e IP (trabajo más reciente). |
+| `E_PI_VSG_v3.tse`, `E_IP_VSG.tse` | VSG mejorado (*enhanced*, de ahí la `E`) con estructura PI e IP (trabajo más reciente). |
 | `b2b_sim.tse` | Convertidor back-to-back. |
 
 Las carpetas `"<modelo> Target files/"` contienen la compilación de cada modelo. Algunas (`dq_current_ctrl_v2_sim_avm`, `dq_unb_pi_vsg_ctrl_rt_v1/v2`) no tienen `.tse` en esta carpeta: son restos de modelos movidos o renombrados.
@@ -191,7 +191,7 @@ Material de la SUNRISE Summer School de Belgrado 2025: los mismos cuatro control
 | `chil/dq_current_ctrl_acg/` | Proyecto CCS (TMS320F28379D) con el control de corriente generado automáticamente desde `dq_current_ctrl_v2.tse`. Ver [estructura](#estructura-de-un-proyecto-ccs-auto-generado). |
 | `chil/CCS/` | Versión anterior para el DSP F28335: `vsc_3ph3w_v1.tse`, `vsc_3ph3w_STATCOM_v1.tse`, su panel, `settings_v1.runx` y los proyectos CCS comprimidos `DSP_SUNRISE_SS_F28335.zip` / `DSP_SUNRISE_SSS_F28335.zip`. |
 | `F28335/` | Montaje CHIL con la placa F28335: `Schematic_F28335.tse`, paneles `SCADA_F28335.cus` (inglés) y `SCADA_F28335_esp.cus` (español), `settings.runx` y el proyecto CCS `DSP_SUNRISE_SS_F28335.rar`. |
-| `students/Off_sim/` | Versión para alumnos de los modelos offline (corriente, potencia y STATCOM). |
+| `students/Off_sim/` | Versión para estudiantes de las simulaciones offline (corriente, potencia y STATCOM). |
 
 ## Material_to_Typhoon/
 
@@ -209,8 +209,8 @@ Modelos CHIL del convertidor trifásico de 3 hilos (`vsc_3ph3w`) en los que el c
 |---|---|
 | `vsc_3ph3w.tse` | Modelo base del convertidor para CHIL. |
 | `vsc_3ph3w_v1.tse` | Versión 1 del modelo. |
-| `vsc_3ph3w_v1_placa_roja.tse`, `_placa_roja_v1.tse` | Variantes ajustadas para la placa DSP roja. |
-| `vsc_3ph3w_v1_placa_verde.tse` | Variante ajustada para la placa DSP verde. |
+| `vsc_3ph3w_v1_placa_roja.tse`, `_placa_roja_v1.tse` | Variantes para la placa DSP roja del laboratorio. |
+| `vsc_3ph3w_v1_placa_verde.tse` | Variante para la placa DSP verde del laboratorio. |
 | `vsc_3ph3w_STATCOM.tse`, `vsc_3ph3w_STATCOM_v1.tse` | Variantes en modo STATCOM. |
 | `vsc_3ph3w_scada.runx.cus` | Panel SCADA. |
 | `settings.runx`, `settings_v1.runx` | Configuraciones de ejecución. |
@@ -261,12 +261,12 @@ Trabajo sobre el PI-VSG para red desequilibrada y comparativas de control de cor
 
 | Archivo | Qué es |
 |---|---|
-| `dq_unb_pi_vsg_ctrl_v3.tse` | PI-VSG para red desequilibrada, versión 3. |
+| `dq_unb_pi_vsg_ctrl_v3.tse` | PI-VSG para red desequilibrada, versión 3. Implementa el control del artículo [IEEE 11372210](https://ieeexplore.ieee.org/abstract/document/11372210). |
 | `dq_unb_pi_vsg_ctrl_rt_v3.tse` | Idem, versión de tiempo real. |
-| `dq_unb_pi_vsg_ctrl_sec.tse`, `_sec_v1.tse`, `_sec_rt.tse` | Variantes con control separado de secuencias positiva y negativa (normal, v1 y tiempo real). |
+| `dq_unb_pi_vsg_ctrl_sec.tse`, `_sec_v1.tse`, `_sec_rt.tse` | Variantes con separador de secuencias positiva y negativa (normal, v1 y tiempo real). |
 | `dq_unb_pi_vsg_ctrl_SCADA.cus`, `dq_un_pi_vsg_SCADA_rts.cus` | Paneles SCADA (CHIL y tiempo real). |
 | `dq_unb_pi_vsg_acg/` | Proyecto CCS generado desde el modelo VSG. |
-| `dq_unb_pi_vsg_sec/` | Proyecto CCS generado desde la variante con control por secuencias. |
+| `dq_unb_pi_vsg_sec/` | Proyecto CCS generado desde la variante con separador de secuencias. |
 | `pi_ol_vs_upi_cc_LINK.tse`, `_v2`, `_v3` | Comparativa PI en lazo abierto frente a control de corriente UPI. |
 | `settings_calibrated_LINK.runx`, `_v2.runx` | Configuraciones de ejecución calibradas para esos modelos. |
 | `PI_OL_vs_PI_CC_v2023b.slx` | Simulink: PI en lazo abierto frente a control de corriente PI. |
